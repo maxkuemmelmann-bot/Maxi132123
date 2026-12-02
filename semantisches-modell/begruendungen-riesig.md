@@ -21,7 +21,7 @@
 | LIZENZ | ID, Art, Stufe, Ausstellungsdatum, GültigBis | L12 – Trainerlizenz C |
 | FORTBILDUNG | ID, Titel, Datum, Anbieter, Lerneinheiten | F3 – "Erste Hilfe im Sport", 8 LE |
 | VORSTANDSAMT | ID, Bezeichnung, Amtsbeginn, Amtsende | V3 – "Kassenwart" |
-| HELFERDIENST | ID, Aufgabe, Datum, Beginn, Ende, BenötigteHelfer | H11 – "Kuchenverkauf", 4 Helfer |
+| HELFERDIENST | ID, Aufgabe, Beginn, Ende, BenötigteHelfer | H11 – "Kuchenverkauf", 14–17 Uhr, 4 Helfer |
 | MITGLIEDERVERSAMMLUNG | ID, Datum, Beginn, Art, Protokoll | MV2025 – Art="ordentlich" |
 | BESCHLUSS | ID, Tagesordnungspunkt, Titel, JaStimmen, NeinStimmen, Enthaltungen | BS4 – "Beitragserhöhung", 54/12/3 |
 
@@ -29,15 +29,15 @@
 | Klasse | Attribute | Beispiel-Objekt |
 |---|---|---|
 | ABTEILUNG | ID, Bezeichnung, Gründungsjahr, Zusatzbeitrag | A1 – "Fußball", 1921 |
-| ALTERSKLASSE | ID, Bezeichnung, JahrgangVon, JahrgangBis | AK3 – "C-Jugend", 2011–2012 |
+| ALTERSKLASSE | ID, Bezeichnung, Altersgrenze | AK3 – "U15", Altersgrenze=15 |
 | SAISON | ID, Bezeichnung, Beginn, Ende | S25 – "2025/26" |
 | MANNSCHAFT | ID, Name, Geschlecht | M4 – "U15", männlich |
 | LIGA | ID, Name, Spielklasse, Staffel | LG2 – "Kreisliga A", Staffel 2 |
 | VERBAND | ID, Name, Kürzel, Website | VB1 – "Westdeutscher Fußballverband", WDFV |
-| SPIEL | ID, Datum, Anstoßzeit, Spielart, Heimspiel, Spieltag, ToreEigene, ToreGegner, Zuschauerzahl | SP7 – 14.09.2025, 2:1, Spielart="Liga" |
+| SPIEL | ID, Datum, Anstoßzeit, Spielart, Spieltag, ToreGegner, EigentoreGegner, Zuschauerzahl | SP7 – 14.09.2025, ToreGegner=1, EigentoreGegner=0, Spielart="Liga" |
 | GEGNER | ID, Vereinsname, Mannschaftsname, Ansprechpartner | G6 – "SV Musterdorf", "U15" |
 | SCHIEDSRICHTER | ID, Vorname, Nachname, Telefon | SR2 – Tim Wagner |
-| SPIELEREINSATZ | ID, Startelf, Rückennummer, Einwechselminute, Auswechselminute, Tore, Vorlagen | EI88 – Startelf=ja, Nr. 10, 1 Tor |
+| SPIELEREINSATZ | ID, Rückennummer, Einwechselminute, Auswechselminute, Tore, Vorlagen | EI88 – Nr. 10, Einwechselminute leer (= Startelf), 1 Tor |
 | KARTE | ID, Farbe, Spielminute, Grund | K5 – "Gelb", 63. Minute, "Foulspiel" |
 | TRAINING | ID, Wochentag, Beginn, Ende, GültigAb, GültigBis | T3 – Dienstag 17:00–18:30 |
 | TRAININGSEINHEIT | ID, Datum, Thema, Ausgefallen, Ausfallgrund | TE120 – 07.10.2025, "Passspiel" |
@@ -47,9 +47,9 @@
 ### Orte, Material, Geld, Öffentlichkeit
 | Klasse | Attribute | Beispiel-Objekt |
 |---|---|---|
-| SPORTSTÄTTE | ID, Name, Art, Straße, Hausnummer, Kapazität, Belag, Flutlicht | ST1 – "Sportplatz am Wald", Kunstrasen, Flutlicht=ja |
+| SPORTSTÄTTE | ID, Name, Art, Straße, Hausnummer, Kapazität, Belag, Flutlicht, Vereinseigen | ST1 – "Sportplatz am Wald", Kunstrasen, Flutlicht=ja, Vereinseigen=ja |
 | INVENTAR | ID, Bezeichnung, Anzahl, Anschaffungsdatum, Anschaffungspreis, Zustand | I77 – "Fußball Größe 5", 20 Stück |
-| AUSLEIHE | ID, Ausleihdatum, GeplanteRückgabe, TatsächlicheRückgabe | AU3 – geplant 10.10., zurück 12.10. |
+| AUSLEIHE | ID, Menge, Ausleihdatum, GeplanteRückgabe, TatsächlicheRückgabe | AU3 – 3 Bälle, geplant 10.10., zurück 12.10. |
 | TRIKOTSATZ | ID, Farbe, Hersteller, Anschaffungsjahr, AnzahlTrikots | TS2 – "Rot-Weiß", 18 Trikots |
 | SCHLÜSSEL | ID, Schlüsselnummer, Bezeichnung, Ausgabedatum | SL14 – "Kabine 2" |
 | SPONSOR | ID, Firmenname, Ansprechpartner, Straße, Hausnummer, Telefon, E-Mail | SPO9 – "Bäckerei Müller" |
@@ -62,10 +62,10 @@
 ### Redundanzen und Inkonsistenzen vermieden
 - **ORT als eigene Klasse:** PLZ und Ortsname gehören zusammen. Ständen sie bei jedem Mitglied, könnte „48143 Münster“ einmal als „48143 Muenster“ gespeichert werden.
 - **Trainer, Abteilungsleiter, Vorstand und Fahrer sind Mitglieder:** Keine Person wird doppelt gespeichert. Die Rolle ergibt sich aus der jeweiligen Beziehung.
-- **Geburtsdatum statt Alter.** Die Altersklasse ergibt sich aus Jahrgang und ALTERSKLASSE.
+- **Geburtsdatum statt Alter.** Ob jemand in eine Altersklasse passt, ergibt sich aus Geburtsdatum und Altersgrenze.
 - **Kein Attribut „aktiv“:** Ein leeres Austrittsdatum bedeutet aktiv.
 - **BANKVERBINDUNG getrennt:** Geschwister können über dasselbe Konto zahlen, die IBAN wird nur einmal gespeichert.
-- **Keine berechenbaren Werte:** kein offener Betrag, kein Spielergebnis, keine Tabellenplatzierung, keine Kaderanzahl, keine Anzahl freier Plätze in der Fahrgemeinschaft und keine Anwesenheitsquote. All das lässt sich aus anderen Daten berechnen.
+- **Keine berechenbaren Werte:** kein offener Betrag, keine eigenen Tore, kein Heimspiel-Attribut, kein Startelf-Attribut, keine Tabellenplatzierung, keine Kaderanzahl, keine Anzahl freier Plätze in der Fahrgemeinschaft und keine Anwesenheitsquote. All das lässt sich aus anderen Daten berechnen (siehe Teil 3).
 - **GEGNER als Klasse statt Text:** Sonst wäre derselbe Gegner einmal als „SV Musterdorf“ und einmal als „SV Musterdorf e.V.“ gespeichert.
 - **SPIELEREINSATZ als eigene Klasse:** Tore, Minuten und Karten gehören weder nur zum Spieler noch nur zum Spiel, sondern zu genau einem Einsatz.
 - **TRAINING und TRAININGSEINHEIT getrennt:** Der feste Wochentermin wird nur einmal gespeichert. Jeder konkrete Termin (fand statt / fiel aus) wird einzeln gespeichert.
@@ -124,7 +124,7 @@
 | INVENTAR – AUSLEIHE („wird verliehen“) | 1:n | Ein Gegenstand wird mehrmals verliehen. |
 | MITGLIED – AUSLEIHE („leiht“) | 1:n | Ein Mitglied leiht mehrmals etwas aus. |
 | MANNSCHAFT – TRIKOTSATZ („trägt“) | 1:n | Heim- und Auswärtstrikots. |
-| SPONSOR – TRIKOTSATZ („ist auf“) | 1:n | Ein Sponsor kann auf mehreren Trikotsätzen stehen, ein Satz hat einen Hauptsponsor. |
+| SPONSORINGVERTRAG – TRIKOTSATZ („wirbt auf“) | 1:n | Ein Vertrag kann Werbung auf mehreren Trikotsätzen umfassen, ein Satz hat einen Hauptsponsor. |
 | SPORTSTÄTTE – SCHLÜSSEL („hat“) | 1:n | Für eine Halle gibt es mehrere Schlüssel. |
 | MITGLIED – SCHLÜSSEL („besitzt“) | 1:n | Ein Trainer kann mehrere Schlüssel haben, jeder Schlüssel ist bei einer Person. |
 | SPONSOR – SPONSORINGVERTRAG („schließt“) | 1:n | Verträge werden verlängert oder neu abgeschlossen. |
@@ -136,3 +136,29 @@
 | SPIEL – FAHRGEMEINSCHAFT („hat“) | 1:n | Zu einem Auswärtsspiel fahren mehrere Autos. |
 | MITGLIED – FAHRGEMEINSCHAFT („fährt“) | 1:n | Jede Fahrgemeinschaft hat einen Fahrer. |
 | MITGLIED – FAHRGEMEINSCHAFT („fährt mit in“) | m:n | Mehrere Mitfahrer pro Auto, ein Mitglied fährt bei vielen Spielen mit. |
+
+## Teil 3: Prüfung auf Redundanzen und Inkonsistenzen
+
+### Gefunden und behoben
+| # | Problem | Art | Lösung |
+|---|---|---|---|
+| 1 | SPIEL.**ToreEigene** und SPIELEREINSATZ.**Tore** speichern dieselben Tore doppelt. Die Summe kann abweichen. | Redundanz | ToreEigene gestrichen. Eigene Tore = Summe der Tore aller Einsätze + **EigentoreGegner** (neu). |
+| 2 | SPIEL.**Heimspiel** ergibt sich daraus, ob das Spiel auf einer vereinseigenen Sportstätte stattfindet. | Redundanz | Heimspiel gestrichen, dafür SPORTSTÄTTE.**Vereinseigen** (ja/nein). Damit ist auch klar, dass SPORTSTÄTTE fremde Plätze für Auswärtsspiele enthalten darf. |
+| 3 | SPIELEREINSATZ.**Startelf** ergibt sich aus der Einwechselminute (leer = von Anfang an). | Redundanz | Startelf gestrichen. |
+| 4 | HELFERDIENST.**Datum** steht schon in der zugehörigen VERANSTALTUNG. | Redundanz | Datum gestrichen. |
+| 5 | ALTERSKLASSE mit **JahrgangVon/JahrgangBis**: Die Jahrgänge der U15 ändern sich jede Saison. Alte Daten wären danach falsch. | Inkonsistenz | Ersetzt durch **Altersgrenze** (z. B. 15 = unter 15 Jahren). Die gilt jedes Jahr. |
+| 6 | AUSLEIHE ohne **Menge**: Bei INVENTAR mit Anzahl=20 sieht man nicht, wie viele Bälle verliehen sind. | Inkonsistenz | Attribut Menge ergänzt. |
+| 7 | SPONSOR – TRIKOTSATZ direkt verbunden: Ein Sponsor könnte auf dem Trikot stehen, obwohl sein Vertrag abgelaufen ist. | Inkonsistenz | Beziehung geht jetzt von **SPONSORINGVERTRAG** zu TRIKOTSATZ. |
+
+### Bewusst so gelassen (mit Regel)
+Diese Punkte lassen sich im semantischen Modell nicht ganz verhindern. Dafür gelten Regeln (Integritätsbedingungen = Regeln, die die Daten immer erfüllen müssen):
+
+- **ZAHLUNG und BUCHUNG:** Mitgliedsbeiträge stehen nur in ZAHLUNG. BUCHUNG enthält alle *anderen* Einnahmen und Ausgaben. Sonst würde jeder Beitrag doppelt gezählt.
+- **BEITRAGSART und Alter:** Das Alter eines Mitglieds muss zwischen Mindest- und Höchstalter seiner Beitragsart liegen.
+- **ABTEILUNG „ist in“ und MANNSCHAFT „spielt in“:** Wer in einer Mannschaft spielt, muss auch in deren Abteilung sein. Die Beziehung „ist in“ bleibt trotzdem, weil es Mitglieder ohne Mannschaft gibt (z. B. Tennis, Freizeitsport).
+- **SPIELEREINSATZ:** Ein Mitglied darf nur bei Spielen einer Mannschaft eingesetzt werden, in der es spielt.
+- **TRAININGSEINHEIT:** Das Datum passt normalerweise zum Wochentag des TRAININGS. Abweichungen sind erlaubt (verlegtes Training).
+- **FAHRGEMEINSCHAFT:** Der Fahrer darf nicht gleichzeitig als Mitfahrer eingetragen sein, und es darf nicht mehr Mitfahrer als Sitzplätze geben.
+- **Personen außerhalb von MITGLIED:** ERZIEHUNGSBERECHTIGTER, NOTFALLKONTAKT und SCHIEDSRICHTER können in Wirklichkeit auch Mitglieder sein. Dann stehen Name und Telefon doppelt in der Datenbank. Die saubere Lösung wäre eine gemeinsame Klasse PERSON. Das ist für ein Schulmodell aber deutlich komplizierter.
+- **VORSTANDSAMT:** Jede Amtszeit ist ein eigenes Objekt, deshalb wiederholt sich die Bezeichnung („Kassenwart“). Ganz sauber wären zwei Klassen AMT und AMTSZEIT.
+- **MANNSCHAFT – TURNIER (m:n):** Die Platzierung gehört zur Teilnahme, nicht zum Turnier oder zur Mannschaft. Im Modell gibt es dafür noch keinen Platz. Lösung wäre eine Klasse TURNIERTEILNAHME (wie SPIELEREINSATZ).
